@@ -1,34 +1,14 @@
-import type { Subscription } from "../schema";
+import { SubscriptionSchema, type Subscription } from "../schema";
+import seed from "../data/subscriptions.json";
 
-const subscriptions: Subscription[] = [
-    {
-        id: 1,
-        name: "Opencode Go",
-        price: 190000,
-        cycle: "monthly",
-        nextDueDate: "2026-12-19",
-        payment: "Credit Card",
-        category: "work",
-        status: "active",
-    },
-    {
-        id: 2,
-        name: "Apple Music",
-        price: 59000,
-        cycle: "monthly",
-        nextDueDate: "2026-12-19",
-        payment: "E Wallet - Gopay",
-        category: "entertainment",
-        status: "active",
-    },
-];
+// ponytail: seed dari JSON, masih in-memory — POST gak nulis balik ke file
+const subscriptions: Subscription[] = seed.map((s) => SubscriptionSchema.parse(s));
 
 function list(): Subscription[] {
     return subscriptions;
 }
 
 function create(body: Omit<Subscription, "id">): Subscription {
-    // ponytail: in-memory store, ganti DB (Drizzle dkk) saat butuh persist
     const sub: Subscription = {
         id: Math.max(0, ...subscriptions.map((s) => s.id)) + 1,
         ...body,
