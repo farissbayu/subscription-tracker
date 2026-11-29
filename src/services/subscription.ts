@@ -1,19 +1,21 @@
 import { SubscriptionSchema, type Subscription } from "../schema";
-import seed from "../data/subscriptions.json";
+import { readJson, writeJson } from "../lib/json";
 
-// ponytail: seed dari JSON, masih in-memory — POST gak nulis balik ke file
-const subscriptions: Subscription[] = seed.map((s) => SubscriptionSchema.parse(s));
+const DATA_FILE = import.meta.dir + "/../data/subscriptions.json";
 
-function list(): Subscription[] {
-    return subscriptions;
+async function list(): Promise<Subscription[]> {
+    const raw: unknown = await readJson(DATA_FILE);
+    if (!Array.isArray(raw)) return [];
+    return raw.map((s) => SubscriptionSchema.parse(s));
 }
 
-function create(body: Omit<Subscription, "id">): Subscription {
+async function create(body: Omit<Subscription, "id">): Promise<Subscription> {
+    const subs = await list();
     const sub: Subscription = {
-        id: Math.max(0, ...subscriptions.map((s) => s.id)) + 1,
+        id: Math.max(0, ...subs.map((s) => s.id)) + 1,
         ...body,
     };
-    subscriptions.push(sub);
+    await writeJson(DATA_FILE, [...subs, sub]);
     return sub;
 }
 

@@ -20,7 +20,7 @@ const listRoute = createRoute({
     },
 });
 
-subscriptionRoutes.openapi(listRoute, (c) => c.json({ data: subscriptionService.list() }));
+subscriptionRoutes.openapi(listRoute, async (c) => c.json({ data: await subscriptionService.list() }));
 
 // Create new data
 const postRoute = createRoute({
@@ -44,9 +44,9 @@ const postRoute = createRoute({
     },
 });
 
-subscriptionRoutes.openapi(postRoute, (c) => {
+subscriptionRoutes.openapi(postRoute, async (c) => {
     const body = c.req.valid("json");
-    const sub = subscriptionService.create(body);
+    const sub = await subscriptionService.create(body);
     return c.json(sub, 201);
 });
 
