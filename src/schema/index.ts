@@ -11,8 +11,8 @@ const SubscriptionSchema = z.object({
     status: z.enum(["active", "paused", "canceled"]),
 });
 
-const CreateSubscriptionSchema = SubscriptionSchema.omit({ id: true });
+const SubscriptionBodySchema = SubscriptionSchema.omit({ id: true });
 
 interface Subscription extends z.infer<typeof SubscriptionSchema> {}
 
-export { SubscriptionSchema, CreateSubscriptionSchema, Subscription };
+export { SubscriptionSchema, SubscriptionBodySchema, Subscription };

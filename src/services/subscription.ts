@@ -19,4 +19,19 @@ async function create(body: Omit<Subscription, "id">): Promise<Subscription> {
     return sub;
 }
 
-export { list, create };
+async function update(
+    body: Omit<Subscription, "id">,
+    id: number,
+): Promise<Subscription> {
+    const subs = await list();
+    const indexSubToEdit = subs.findIndex((sub) => sub.id === id);
+    subs[indexSubToEdit] = {
+        id: id,
+        ...body,
+    };
+    const sub = subs[indexSubToEdit];
+    await writeJson(DATA_FILE, subs);
+    return sub;
+}
+
+export { list, create, update };

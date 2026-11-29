@@ -18,5 +18,15 @@
         "payment": "E Wallet - Gopay",
         "category": "entertainment",
         "status": "active"
+    },
+    {
+        "id": 3,
+        "name": "Netflix",
+        "price": 65000,
+        "cycle": "monthly",
+        "nextDueDate": "2026-12-01",
+        "payment": "E Wallet - Dana",
+        "category": "entertainment",
+        "status": "active"
     }
 ]
